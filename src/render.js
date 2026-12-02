@@ -198,6 +198,7 @@ export function renderHtml({ stats, achievements, name, redact }) {
   h1{font-size:clamp(44px,8vw,88px);line-height:1;font-weight:800;letter-spacing:-.03em}
   h1 b,h2 b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
   h2{font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:24px}
+  p.note{color:var(--muted);margin:-12px 0 24px}
   p.lead{color:var(--muted);font-size:20px;margin-top:16px;max-width:640px}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   @media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -254,6 +255,7 @@ export function renderHtml({ stats, achievements, name, redact }) {
   <section>
     <div class="eyebrow">The numbers</div>
     <h2>You made <b>${n(stats.total)}</b> commits.</h2>
+    ${stats.merges ? `<p class="note">Including ${n(stats.merges)} merge${stats.merges === 1 ? '' : 's'}, which GitHub counts too.</p>` : ''}
     <div class="grid">
       <div class="tile"><div class="v">${n(stats.activeDays)}</div><div class="k">active days</div></div>
       <div class="tile"><div class="v">${n(stats.longestStreak.days)}</div><div class="k">day streak (${fmtDate(stats.longestStreak.start)} – ${fmtDate(stats.longestStreak.end)})</div></div>

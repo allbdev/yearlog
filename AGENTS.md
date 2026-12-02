@@ -29,7 +29,7 @@ A local CLI that reads `git log` from every repo under the folders you give it a
 |---|---|
 | `src/index.js` | Interactive flow: prompts → scan → collect → stats → render → write file → open browser |
 | `src/scan.js` | Walks folders for `.git` entries (depth 6, skips `node_modules`, `vendor`, dotfolders…) |
-| `src/collect.js` | One `git log --all --no-merges --numstat` per repo, parsed in memory |
+| `src/collect.js` | One `git log --all --numstat` per repo (merges kept and flagged `merge: true`), parsed in memory |
 | `src/stats.js` | Commits → the `stats` object every other module reads |
 | `src/achievements.js` | Badge rules: `{ id, emoji, title, test(stats) → string \| null }` |
 | `src/languages.js` | Extension → language map, paths excluded from line counts |

@@ -23,6 +23,7 @@ export function computeStats(commits, repoData, year) {
   let fridayAfternoon = 0;
   let msgLengthSum = 0;
   let longestMessage = { length: 0, text: '' };
+  let merges = 0;
 
   for (const c of commits) {
     const day = localDay(c.date);
@@ -35,10 +36,15 @@ export function computeStats(commits, repoData, year) {
     if (wd === 5 && hour >= 15) fridayAfternoon++;
     repoCommits.set(c.repoName, (repoCommits.get(c.repoName) || 0) + 1);
 
-    const subject = c.message.split('\n')[0];
-    if (FIX_RE.test(subject)) fixCount++;
-    msgLengthSum += subject.length;
-    if (c.message.length > longestMessage.length) longestMessage = { length: c.message.length, text: subject };
+    // Merge messages are generated ("Merge pull request #12…"), so they stay out of message stats.
+    if (c.merge) {
+      merges++;
+    } else {
+      const subject = c.message.split('\n')[0];
+      if (FIX_RE.test(subject)) fixCount++;
+      msgLengthSum += subject.length;
+      if (c.message.length > longestMessage.length) longestMessage = { length: c.message.length, text: subject };
+    }
 
     for (const f of c.files) {
       if (isExcluded(f.path)) continue;
@@ -87,10 +93,12 @@ export function computeStats(commits, repoData, year) {
 
   const total = commits.length;
   const share = (n) => (total ? n / total : 0);
+  const authored = total - merges;
 
   return {
     year,
     total,
+    merges,
     activeDays: byDay.size,
     byDay: Object.fromEntries(byDay),
     byMonth,
@@ -107,9 +115,9 @@ export function computeStats(commits, repoData, year) {
     morningShare: share(byHour.slice(5, 9).reduce((a, b) => a + b, 0)),
     weekendShare: share(byWeekday[0] + byWeekday[6]),
     fridayShare: share(fridayAfternoon),
-    fixShare: share(fixCount),
+    fixShare: authored ? fixCount / authored : 0,
     fixCount,
-    avgSubjectLength: total ? Math.round(msgLengthSum / total) : 0,
+    avgSubjectLength: authored ? Math.round(msgLengthSum / authored) : 0,
     longestMessage,
     revived,
     peakHour: byHour.indexOf(Math.max(...byHour)),

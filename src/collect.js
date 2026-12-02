@@ -21,23 +21,24 @@ function normalizePath(p) {
 }
 
 /**
- * Reads every non-merge commit (all authors, all branches) for the year from one repo.
+ * Reads every commit (all authors, all branches) for the year from one repo.
+ * Merge commits are kept and flagged: they count as commits, like on GitHub, but carry no line stats.
  * Author filtering happens later, in memory, so we only call git once per repo.
  */
 export async function collectRepo(repo, year) {
   const out = await git(repo, [
-    'log', '--all', '--no-merges', '--numstat',
+    'log', '--all', '--numstat',
     `--since=${year - 1}-12-31T00:00:00`,
     `--until=${year + 1}-01-02T00:00:00`,
-    '--format=%x1e%H%x1f%ae%x1f%an%x1f%aI%x1f%B%x1f',
+    '--format=%x1e%H%x1f%P%x1f%ae%x1f%an%x1f%aI%x1f%B%x1f',
   ]).catch(() => '');
 
   const commits = [];
   for (const rec of out.split(RS)) {
     if (!rec.trim()) continue;
     const parts = rec.split(US);
-    if (parts.length < 6) continue;
-    const [hash, email, name, date, message, numstat] = parts;
+    if (parts.length < 7) continue;
+    const [hash, parents, email, name, date, message, numstat] = parts;
     // Use the author's own local date so "3am" means 3am for them.
     if (!date.startsWith(String(year))) continue;
 
@@ -54,6 +55,7 @@ export async function collectRepo(repo, year) {
 
     commits.push({
       hash,
+      merge: parents.trim().split(' ').length > 1,
       email: email.trim().toLowerCase(),
       name: name.trim(),
       date,

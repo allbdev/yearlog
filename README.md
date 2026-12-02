@@ -61,7 +61,8 @@ Nothing is uploaded by Yearlog. Opening a composer only sends the caption text y
 
 ## How counting works
 
-- Reads `git log --all --no-merges` for the year in every repo found, across all local branches.
+- Reads `git log --all` for the year in every repo found, across all local branches.
+- **Merge commits count**, like on GitHub (merging a PR is work too). They add no lines, and they're left out of message-based stats such as The Fixer.
 - Commits are **deduplicated by hash**, so a repo cloned twice counts once.
 - Times use the **author's own local time** from the commit, so "3am" means 3am for you.
 - Lockfiles, `node_modules/`, `dist/`, `build/`, `vendor/`, minified and generated files are left out of line counts (`src/languages.js`).
