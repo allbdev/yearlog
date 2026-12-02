@@ -47,15 +47,15 @@ function shareCard(stats, achievements, name) {
     <text x="${x}" y="410" class="k">${esc(label)}</text>`;
   return `<svg id="card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1b1446"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18181b"/><stop offset="1" stop-color="#2a1030"/></linearGradient>
     <style>
-      text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#e9ecff}
-      .t{font-size:30px;fill:#8e95c9;letter-spacing:2px}
+      text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#f4f4f5}
+      .t{font-size:30px;fill:#a1a1aa;letter-spacing:2px}
       .h{font-size:64px;font-weight:800}
-      .v{font-size:48px;font-weight:800;fill:#7cf5b2}
-      .k{font-size:22px;fill:#8e95c9}
+      .v{font-size:48px;font-weight:800;fill:#e879f9}
+      .k{font-size:22px;fill:#a1a1aa}
       .a{font-size:26px;font-weight:600}
-      .f{font-size:20px;fill:#5d6399}
+      .f{font-size:20px;fill:#71717a}
     </style>
   </defs>
   <rect width="1200" height="630" rx="32" fill="url(#g)"/>
@@ -83,7 +83,7 @@ export function renderHtml({ stats, achievements, name, redact }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yearlog ${stats.year}${name ? ` — ${esc(name)}` : ''}</title>
 <style>
-  :root{--bg:#070a16;--panel:#10152b;--line:#1e2547;--text:#e9ecff;--muted:#8e95c9;--accent:#7cf5b2;--accent2:#8b7cff}
+  :root{--bg:#0f0f11;--panel:#18181b;--line:#2a2a2f;--text:#f4f4f5;--muted:#a1a1aa;--accent:#e879f9;--accent2:#c026d3;--track:#232327}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
   main{max-width:980px;margin:0 auto;padding:48px 20px 96px}
@@ -101,19 +101,19 @@ export function renderHtml({ stats, achievements, name, redact }) {
   .tile .v{font-size:clamp(28px,4.2vw,40px);font-weight:800;color:var(--accent);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
   .tile .k{color:var(--muted);font-size:14px;margin-top:4px}
   .heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-x:auto}
-  .heat i{aspect-ratio:1;border-radius:3px;min-width:9px;background:#161c38}
-  .heat i.pad{background:transparent}.heat i.l1{background:#1d4d3c}.heat i.l2{background:#2b8a63}.heat i.l3{background:#4fcf92}.heat i.l4{background:var(--accent)}
+  .heat i{aspect-ratio:1;border-radius:3px;min-width:9px;background:var(--track)}
+  .heat i.pad{background:transparent}.heat i.l1{background:#4a1d52}.heat i.l2{background:#86198f}.heat i.l3{background:#c026d3}.heat i.l4{background:var(--accent)}
   .months{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;padding:8px 18px 0}
   .bars{display:flex;gap:6px;align-items:flex-end;height:220px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 34px}
   .bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-  .bar span{display:block;background:#2a3263;border-radius:6px 6px 2px 2px}
+  .bar span{display:block;background:#3f3f46;border-radius:6px 6px 2px 2px}
   .bar.hi span{background:linear-gradient(180deg,var(--accent),var(--accent2))}
   .bar em{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
   @media (max-width:720px){.two{grid-template-columns:1fr}.bar em{font-size:9px}}
   .hrow{display:grid;grid-template-columns:130px 1fr 60px;gap:12px;align-items:center;margin:10px 0}
   .hl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ht{height:12px;background:#161c38;border-radius:99px;overflow:hidden}
+  .ht{height:12px;background:var(--track);border-radius:99px;overflow:hidden}
   .ht span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px}
   .hv{color:var(--muted);text-align:right;font-size:14px}
   .ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -123,7 +123,7 @@ export function renderHtml({ stats, achievements, name, redact }) {
   .ach p{color:var(--muted);font-size:15px}
   .cardwrap{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
   .cardwrap svg{width:100%;height:auto;display:block;border-radius:12px}
-  button{margin-top:18px;align-self:flex-start;background:var(--accent);color:#06210f;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:16px;cursor:pointer}
+  button{margin-top:18px;align-self:flex-start;background:var(--accent);color:#2b0533;border:0;border-radius:12px;padding:12px 20px;font-weight:700;font-size:16px;cursor:pointer}
   button:hover{filter:brightness(1.08)}
   footer{color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
 </style>
