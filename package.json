@@ -1,0 +1,17 @@
+{
+  "name": "yearlog",
+  "version": "0.1.0",
+  "description": "Your year in code, for nerds. Every repo on your machine, private ones included. Runs 100% locally.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "yearlog": "node src/index.js"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^7.0.0"
+  },
+  "license": "MIT"
+}
