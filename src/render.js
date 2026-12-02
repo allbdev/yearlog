@@ -2,6 +2,8 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const n = (x) => x.toLocaleString('en-US');
+// Big numbers get shortened (1,327,863 -> 1.33M) so they fit a tile; the exact value goes in the tooltip.
+const compact = (x) => (Math.abs(x) >= 100_000 ? new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 }).format(x) : n(x));
 const hourLabel = (h) => `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`;
 const fmtDate = (d) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '—');
 
@@ -92,9 +94,11 @@ export function renderHtml({ stats, achievements, name, redact }) {
   h1 b,h2 b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
   h2{font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:24px}
   p.lead{color:var(--muted);font-size:20px;margin-top:16px;max-width:640px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-  .tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-  .tile .v{font-size:40px;font-weight:800;color:var(--accent);line-height:1.1}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:420px){.grid{grid-template-columns:1fr}}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+  .tile .v{font-size:clamp(28px,4.2vw,40px);font-weight:800;color:var(--accent);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
   .tile .k{color:var(--muted);font-size:14px;margin-top:4px}
   .heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-x:auto}
   .heat i{aspect-ratio:1;border-radius:3px;min-width:9px;background:#161c38}
@@ -138,10 +142,10 @@ export function renderHtml({ stats, achievements, name, redact }) {
     <div class="grid">
       <div class="tile"><div class="v">${n(stats.activeDays)}</div><div class="k">active days</div></div>
       <div class="tile"><div class="v">${n(stats.longestStreak.days)}</div><div class="k">day streak (${fmtDate(stats.longestStreak.start)} – ${fmtDate(stats.longestStreak.end)})</div></div>
-      <div class="tile"><div class="v">+${n(stats.added)}</div><div class="k">lines added</div></div>
-      <div class="tile"><div class="v">−${n(stats.deleted)}</div><div class="k">lines deleted</div></div>
+      <div class="tile"><div class="v" title="+${n(stats.added)}">+${compact(stats.added)}</div><div class="k">lines added</div></div>
+      <div class="tile"><div class="v" title="−${n(stats.deleted)}">−${compact(stats.deleted)}</div><div class="k">lines deleted</div></div>
       <div class="tile"><div class="v">${n(stats.repos.length)}</div><div class="k">repositories</div></div>
-      <div class="tile"><div class="v">${n(stats.busiestDay.count)}</div><div class="k">commits on your busiest day (${fmtDate(stats.busiestDay.date)})</div></div>
+      <div class="tile"><div class="v">${n(stats.busiestDay.count)}</div><div class="k">commits on ${fmtDate(stats.busiestDay.date)}, your busiest day</div></div>
     </div>
   </section>
 
